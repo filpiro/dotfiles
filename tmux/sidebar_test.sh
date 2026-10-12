@@ -45,6 +45,7 @@ t new-session -d -s gamma -x 200 -y 50
 check "new Session appears within ~1s" 'wait_for "t capture-pane -p -t $pane | grep -q gamma"'
 t kill-session -t gamma
 check "killed Session disappears within ~1s" 'wait_for "! t capture-pane -p -t $pane | grep -q gamma"'
+check "redraws leave no scrollback" '[[ $(t display -p -t "$pane" "#{history_size}") == 0 ]]'
 
 # Alert: bell in a window nobody looks at (what notify.sh does: write to the pane tty)
 ring() { printf '\a' > "$(t display -p -t "$1" '#{pane_tty}')"; }

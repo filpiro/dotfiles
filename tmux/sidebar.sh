@@ -30,6 +30,8 @@ render() {
   tput civis
   # keys typed between reads would otherwise be echoed (^[[A)
   stty -echo
+  # the \e[H\e[J redraw would otherwise push the whole list into scrollback every second
+  tmux set -p -t "$TMUX_PANE" scroll-on-clear off
   # Keys (when the Sidebar pane has focus, e.g. M-Left): j/k or Down/Up move, Enter switches Session.
   while IFS=$'\t' read -r panes width zoomed me active < <(tmux display -p -t "$TMUX_PANE" \
     $'#{window_panes}\t#{pane_width}\t#{window_zoomed_flag}\t#{session_name}\t#{pane_active}'); do
