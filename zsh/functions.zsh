@@ -12,7 +12,7 @@ function y() {
   rm -f -- "$tmp"
 }
 
-if [[ "$START_YAZI" == "1" && -o interactive ]]; then
-  unset START_YAZI
-  y
-fi
+# if [[ "$START_YAZI" == "1" && -o interactive ]]; then
+#   unset START_YAZI
+#   y
+# fi
