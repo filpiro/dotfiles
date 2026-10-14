@@ -1,0 +1,40 @@
+onboarding = false
+
+[ui.sound]
+enabled = false
+
+[ui.toast]
+delivery = "terminal"
+
+[ui]
+status_indicators = "symbols"
+
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+# Keys mirror tmux/tmux.conf. Where tmux uses its defaults (splits % and ")
+# herdr keeps its own defaults (prefix+v, prefix+minus).
+[keys]
+prefix = "backtick"
+# tmux: M-arrows select-pane
+focus_pane_left = ["prefix+h", "alt+left"]
+focus_pane_down = ["prefix+j", "alt+down"]
+focus_pane_up = ["prefix+k", "alt+up"]
+focus_pane_right = ["prefix+l", "alt+right"]
+# tmux: prefix C-p / C-n windows; prefix+p belongs to the popup like in tmux
+previous_tab = "prefix+ctrl+p"
+next_tab = ["prefix+n", "prefix+ctrl+n"]
+# tmux: prefix X kill-session. herdr workspace = tmux session.
+close_workspace = "prefix+shift+x"
+close_tab = "prefix+shift+d"
+# Same as tmux already: prefix+shift+r reload, prefix+b sidebar.
+
+# tmux: prefix p p display-popup. herdr has no key tables, so one press.
+[[keys.command]]
+key = "prefix+p"
+type = "popup"
+command = "zsh"
+description = "shell popup"
+width = "80%"
+height = "80%"
