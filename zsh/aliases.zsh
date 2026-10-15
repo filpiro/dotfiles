@@ -42,3 +42,4 @@ function docker-all-stop(){
 
 
 alias lg="lazygit"
+alias hr="herdr"
