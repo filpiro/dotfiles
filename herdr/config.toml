@@ -4,7 +4,7 @@ onboarding = false
 enabled = false
 
 [ui.toast]
-delivery = "terminal"
+delivery = "system"
 
 [ui]
 status_indicators = "symbols"
@@ -12,6 +12,10 @@ status_indicators = "symbols"
 [theme]
 name = "catppuccin"
 auto_switch = false
+
+# reset = use the terminal background (keeps transparency) for the tab bar.
+[theme.custom]
+panel_bg = "reset"
 
 # Keys mirror tmux/tmux.conf. Where tmux uses its defaults (splits % and ")
 # herdr keeps its own defaults (prefix+v, prefix+minus).
