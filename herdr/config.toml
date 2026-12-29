@@ -4,10 +4,11 @@ onboarding = false
 enabled = false
 
 [ui.toast]
-delivery = "system"
+delivery = "terminal"
 
 [ui]
 status_indicators = "symbols"
+hide_tab_bar_when_single_tab = true
 
 [theme]
 name = "catppuccin"
@@ -42,3 +43,16 @@ command = "zsh"
 description = "shell popup"
 width = "80%"
 height = "80%"
+
+# auto-yazi plugin (herdr/plugins/auto-yazi): split current pane 65/35 with yazi.
+[[keys.command]]
+key = "prefix+y"
+type = "plugin_action"
+command = "auto-yazi.terminal_yazi"
+description = "terminal + yazi"
+
+[[keys.command]]
+key = "prefix+shift+y"
+type = "plugin_action"
+command = "auto-yazi.claude_yazi"
+description = "claude + yazi"

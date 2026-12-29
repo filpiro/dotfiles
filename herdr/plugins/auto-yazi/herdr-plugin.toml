@@ -1,0 +1,18 @@
+id = "auto-yazi"
+name = "Auto Yazi"
+version = "0.1.0"
+platforms = ["linux", "macos"]
+min_herdr_version = "0.9.5"
+description = "Split the focused pane: shell or Claude Code on the left, yazi on the right."
+
+[[actions]]
+id = "terminal_yazi"
+title = "Terminal + Yazi"
+contexts = ["pane"]
+command = ["uv", "run", "--quiet", "--no-project", "--python", ">=3.11", "setup.py", "terminal_yazi"]
+
+[[actions]]
+id = "claude_yazi"
+title = "Claude Code + Yazi"
+contexts = ["pane"]
+command = ["uv", "run", "--quiet", "--no-project", "--python", ">=3.11", "setup.py", "claude_yazi"]

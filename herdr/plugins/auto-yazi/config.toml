@@ -1,0 +1,24 @@
+# auto-yazi settings. Read on every invocation: no reload needed.
+
+[layout]
+enabled = true
+# Share of the width (or height, for "down") kept by the left pane. 0.2-0.8.
+left_ratio = 0.55
+# "right" (side by side) or "down" (stacked).
+direction = "right"
+
+# Keys are bound in ~/.config/herdr/config.toml ([[keys.command]] blocks),
+# not here: Herdr only reads keybindings from its own config.
+# terminal_yazi = "prefix+y"
+# claude_yazi = "prefix+shift+y"
+
+[terminal_yazi]
+left_command = ""
+right_command = "yazi"
+
+[claude_yazi]
+left_command = "claude"
+right_command = "yazi"
+
+[behavior]
+focus_left = true

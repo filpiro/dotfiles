@@ -29,6 +29,7 @@
       exclude: [tmux/tmux.conf, tmux/sidebar_test.sh]
     ~/.config/yazi/: yazi/**
     ~/.config/herdr/config.toml: herdr/config.toml
+    ~/.config/herdr/plugins/config/auto-yazi/config.toml: herdr/plugins/auto-yazi/config.toml
     ~/.local/bin/: bin/**
 
 
