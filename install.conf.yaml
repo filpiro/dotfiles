@@ -30,6 +30,8 @@
     ~/.config/yazi/: yazi/**
     ~/.config/herdr/config.toml: herdr/config.toml
     ~/.config/herdr/plugins/config/auto-yazi/config.toml: herdr/plugins/auto-yazi/config.toml
+    ~/.config/nvim: nvim
+    ~/.markdownlint-cli2.jsonc: nvim/.markdownlint-cli2.jsonc
     ~/.local/bin/: bin/**
 
 
