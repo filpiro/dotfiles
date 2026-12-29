@@ -1,5 +1,7 @@
 # Vanilla zsh. No framework.
 
+[[ -x /home/linuxbrew/.linuxbrew/bin/brew ]] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+
 ZDOTFILES="$HOME/.config/zsh"
 
 # --- FZF -------------------------------------------------------------------
@@ -32,6 +34,7 @@ zle_highlight+=(paste:none)
 # ponytail: rebuild the dump at most once a day instead of on every shell.
 autoload -Uz compinit
 () {
+  setopt LOCAL_OPTIONS EXTENDED_GLOB  # (#q...) needs it; without it the test below is always true.
   local dump=${ZDOTDIR:-$HOME}/.zcompdump
   if [[ -n $dump(#qN.mh+24) ]]; then
     compinit -d $dump
@@ -67,6 +70,7 @@ path=(
   $HOME/.lando/bin
   $HOME/.opencode/bin
   $HOME/.cargo/bin
+  $HOME/go/bin
   $HOME/.fzf/bin
   $path
 )
@@ -95,7 +99,8 @@ for f in $ZDOTFILES/*.zsh(N); do source $f; done
 # init scripts and regenerate only when the binary is newer than the cache.
 # ponytail: `rm -rf ~/.cache/zsh` after any upgrade that changes an init script.
 cached_eval() {  # cached_eval <name> <command...>
-  local c=~/.cache/zsh/$1.zsh b=${commands[$2]}
+  # Not ${commands[..]}: that hashes all of $PATH, and the /mnt/c dirs cost ~0.6s.
+  local c=~/.cache/zsh/$1.zsh b=$(whence -p $2)
   [[ -n $b ]] || return
   [[ -s $c && $c -nt $b ]] || { mkdir -p ${c:h}; "${@:2}" > $c }
   source $c
@@ -107,3 +112,4 @@ source $ZDOTFILES/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/nul
 export BASH_MAX_OUTPUT_LENGTH=1500
 
 
+alias pencil='~/Applications/openpencil/OpenPencil_0.18.0_amd64.AppImage >/dev/null 2>&1 &|'

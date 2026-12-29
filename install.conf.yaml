@@ -16,6 +16,8 @@
 - link:
     ~/.bashrc: bash/.bashrc
     ~/.zshrc: zsh/.zshrc
+    ~/.zshenv: zsh/.zshenv
+    ~/.taskrc: task/.taskrc
     ~/.config/zsh/:
       path: zsh/*.zsh
     ~/.config/zsh/plugins:
