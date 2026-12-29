@@ -42,4 +42,5 @@ function docker-all-stop(){
 
 
 alias lg="lazygit"
+alias lv="NVIM_APPNAME=nvim nvim" # LazyVim; plain nvim is nvim-mini (.zshenv)
 alias hr="herdr"
