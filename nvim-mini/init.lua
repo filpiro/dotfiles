@@ -25,6 +25,11 @@ o.undofile = true -- undo survives closing the file
 o.clipboard = "unnamedplus"
 o.diffopt:append("algorithm:histogram")
 
+-- Flash the copied text.
+vim.api.nvim_create_autocmd("TextYankPost", {
+  callback = function() vim.hl.on_yank({ timeout = 250 }) end,
+})
+
 -- Claude and Codex edit files while they are open here: poll, because an
 -- unfocused pane gets no event. Unsaved changes trigger nvim's own warning.
 vim.uv.new_timer():start(2000, 2000, vim.schedule_wrap(function()
